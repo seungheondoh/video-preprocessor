@@ -72,7 +72,7 @@ def upload_to_s3(local_path, s3_key):
 
 # S3 저장소에 로컬에 저장된 파일을 업로드
 def upload_clip_folder(clip_id):
-    local_dir = os.path.join(DOWNLOAD_DIR, clip_id)
+    local_dir = os.path.join(AUDIO_DOWNLOAD_DIR, clip_id)
     if not os.path.exists(local_dir):
         return False
 

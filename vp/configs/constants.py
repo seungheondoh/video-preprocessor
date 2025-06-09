@@ -1,7 +1,7 @@
 import os
 
 # === Private/user-specific (defaults here, override in user_config.py) ===
-DOWNLOAD_DIR = None
+AUDIO_DOWNLOAD_DIR = None
 JSON_PATH = None
 S3_PREFIX = None
 NUM_WORKERS = None
@@ -18,10 +18,9 @@ _PATH_TO_VP_CRAWLING = f"{_PATH_TO_PROJECT_ROOT}/vp/crawling"
 
 # Directory
 LOG_DIR = f"{_PATH_TO_VP_CRAWLING}/logs"
-COOKIES_FILE_DIR = f"{_PATH_TO_VP_CRAWLING}/cookies"
+COOKIES_FILE_DIR = '/home/minhee/musicals/metadata_crawling/cookies'
 CKPT_DIR = f"{_PATH_TO_PROJECT_ROOT}/ckpt"
-DAFTPUNK_DIR = "/data/dean"
-# DAFTPUNK_DIR = "/media/daftpunk4/home/seungheon/gaudio/data"
+DAFTPUNK_DIR = "/home/minhee/musicals/metadata_crawling/musical_dataset"
 
 # Video List
 VIDEO_CSV_PATH = f'{DAFTPUNK_DIR}/db/videos.csv'
@@ -31,9 +30,9 @@ YT_CLIP_INFO_JSON_PATH = f"{_PATH_TO_PROJECT_ROOT}/yt_dataset.json"
 
 # Log file path
 # FAILED_LOG = f"{LOG_DIR}/failed_ids_clip.txt"
-FAILED_LOG = f"{LOG_DIR}/failed_ids.csv"
-UPLOAD_FAILED_LOG = f"{LOG_DIR}/upload_failed_ids.txt"
-COMPLETED_LOG = f"{LOG_DIR}/completed.txt"
+FAILED_LOG = f"{LOG_DIR}/musical_failed_ids.csv"
+UPLOAD_FAILED_LOG = f"{LOG_DIR}/musical_upload_failed_ids.txt"
+COMPLETED_LOG = f"{LOG_DIR}/musical_completed.txt"
 
 # S3
 S3_BUCKET = "maclab-youtube-crawl"

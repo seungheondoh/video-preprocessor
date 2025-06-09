@@ -160,7 +160,7 @@ class Crawler:
             return False
 
     def get_file_path(self, clip_id):
-        clip_dir = os.path.join(DOWNLOAD_DIR, clip_id)
+        clip_dir = os.path.join(AUDIO_DOWNLOAD_DIR, clip_id)
         mp4_path = os.path.join(clip_dir, f"{clip_id}_video.mp4")
         mp3_path = os.path.join(clip_dir, f"{clip_id}_audio.mp3")
         json_path = os.path.join(clip_dir, f"{clip_id}_metadata.json")
@@ -219,10 +219,10 @@ class YTCralwer(Crawler):
         df = pd.read_csv(dataset_path)
         # TODO(minhee): Find a good way to handle this, rather than dividing into cases like this.
         if self.do_detect_music and not (self.do_download_audio or self.do_download_video):
-            video_ids = os.listdir(DOWNLOAD_DIR)
+            video_ids = os.listdir(AUDIO_DOWNLOAD_DIR)
             video_ids = [
                 vid for vid in video_ids
-                if not os.path.exists(os.path.join(DOWNLOAD_DIR, vid, f"{vid}_clip_info.json"))
+                if not os.path.exists(os.path.join(AUDIO_DOWNLOAD_DIR, vid, f"{vid}_clip_info.json"))
             ]
         elif self.do_download_audio:
             failed = load_ids(FAILED_LOG)
@@ -231,7 +231,7 @@ class YTCralwer(Crawler):
             # Remove video_ids that already have .webm or .mp3 files in their directory
             filtered_video_ids = []
             for vid in video_ids:
-                vid_dir = os.path.join(DOWNLOAD_DIR, vid)
+                vid_dir = os.path.join(AUDIO_DOWNLOAD_DIR, vid)
                 if not os.path.isdir(vid_dir):
                     filtered_video_ids.append(vid)
                     continue
@@ -251,7 +251,7 @@ class YTCralwer(Crawler):
         
     def get_file_path(self, clip_id):
         if self.do_download_audio or self.do_detect_music:
-            clip_dir = os.path.join(DOWNLOAD_DIR, clip_id)
+            clip_dir = os.path.join(AUDIO_DOWNLOAD_DIR, clip_id)
             mp4_path = None
             for ext in ['mp3', 'webm', 'm4a', 'wav']:
                 mp3_path = os.path.join(clip_dir, f"{clip_id}.{ext}")
